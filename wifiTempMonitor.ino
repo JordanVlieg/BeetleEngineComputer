@@ -22,7 +22,8 @@ const char *password = "firefly";
 WebServer server(80);
 
 // Define pin connections
-int thermoSO = 21; int thermoCS_A = 38; int thermoCS_B = 7; int thermoCS_C = 7; int thermoCS_D = 7; int thermoCLK = 47;
+int thermoSO = 18; int thermoCLK = 5;
+int thermoCS_A = 23; int thermoCS_B = 21; int thermoCS_C = 4; int thermoCS_D = 2; 
 
 // Create instance of MAX6675
 MAX6675 thermocoupleA(thermoCLK, thermoCS_A, thermoSO);
