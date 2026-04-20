@@ -10,10 +10,7 @@
 #include <WiFi.h>
 #include <WiFiAP.h>
 #include "max6675.h"
-#include <math.h>
 #include <WebServer.h>
-#include <NimBLEDevice.h>
-#include <ESP32AnalogRead.h>
 
 // Set these to your desired credentials.
 const char *ssid = "EvanautFF";
@@ -55,7 +52,7 @@ void loop() {
 
 String getCsvData() {
   char buffer[100];
-  sprintf(buffer, "%.1f, %.1f, %.1f, %.1f", thermocoupleA.readFahrenheight(), thermocoupleB.readFahrenheight(), thermocoupleC.readFahrenheight(), thermocoupleD.readFahrenheight());
+  sprintf(buffer, "%.1f, %.1f, %.1f, %.1f", thermocoupleA.readFahrenheit(), thermocoupleB.readFahrenheit(), thermocoupleC.readFahrenheit(), thermocoupleD.readFahrenheit());
   return String(buffer);
 }
 
@@ -65,10 +62,10 @@ void handle_GetRaw() {
 
 void handle_GetReadable() {
   String readableString = "<!DOCTYPEhtml><htmllang=\"en\"><head><meta charset=\"UTF-8\"><meta http-equiv=\"refresh\"content=\"1\"<meta name=\"viewport\"content=\"width=device-width,initial-scale=1.0\"><title>EngineVitals</title><style>body{font-family:Arial,sans-serif;text-align:center;background-color:#f5f5f5;padding-top:50px;}.reading{margin:20px 0;}.label{font-size:2em;color:#555;}.value{font-size:4em;font-weight:bold;color:#222;}</style></head><body><div class=\"reading\"><div class=\"label\">Exhaust A</div><div class=\"value\">EXHAUSTA</div></div><div class=\"reading\"><div class=\"label\">Exhaust B</div><div class=\"value\">EXHAUSTB</div></div><div class=\"reading\"><div class=\"label\">Head1</div><div class=\"value\">HEADATEMP</div></div><div class=\"reading\"><div class=\"label\">Head2</div><div class=\"value\">HEADBTEMP</div></div></body></html>";
-  readableString.replace("EXHAUSTA", String(thermocoupleA.readFahrenheight()));
-  readableString.replace("EXHAUSTB", String(thermocoupleB.readFahrenheight()));
-  readableString.replace("HEADATEMP", String(thermocoupleC.readFahrenheight()));
-  readableString.replace("HEADBTEMP", String(thermocoupleD.readFahrenheight()));
+  readableString.replace("EXHAUSTA", String(thermocoupleA.readFahrenheit()));
+  readableString.replace("EXHAUSTB", String(thermocoupleB.readFahrenheit()));
+  readableString.replace("HEADATEMP", String(thermocoupleC.readFahrenheit()));
+  readableString.replace("HEADBTEMP", String(thermocoupleD.readFahrenheit()));
   server.send(200, "text/html", readableString);
 }
 
